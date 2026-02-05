@@ -1,0 +1,20 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+    <div class="card p-3 mx-auto mt-5 mb-5 shadow-lg" style="width: 50vw;height: auto;">
+        <h4 class="mx-auto">Add Slots</h4><br>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <label for="date" class="form-label">Select date</label>
+            <input type="date" name="date" id="date" class="form-control" required><br>
+            <label for="starttime" class="form-label">Select Start Time</label>
+            <input type="time" name="starttime" id="starttime" class="form-control" required>
+            <br>
+            <label for="endtime" class="endtime">Select End Time</label>
+            <input type="time" name="endtime" id="endtime" class="form-control" required>
+            <br>
+            <label for="count" class="form-label">Slot Count</label>
+            <input type="number" name="count" id="count" class="form-control" required><br>
+            <button class="btn btn-danger" type="submit">Save</button>
+        </form>
+    </div>
+{% endblock %}

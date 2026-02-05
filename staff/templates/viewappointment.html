@@ -1,0 +1,37 @@
+{% extends 'staffbase.html'  %}
+{% block staff %}
+    <div class="card mx-auto shadow-lg mt-5 p-3">
+        <h4 class="mx-auto">Search Apointment</h4><br>
+        <form method="get">
+            
+            <input type="text" role="search" name="search" id="search" placeholder="Enter appointment number" value="{{ request.GET.search }}">
+            <button type="submit" class="btn btn-success">Search</button>
+        </form>
+        <br><br>
+    {% if app %}
+        <table class="table p-3">
+            <tr class="p-3">
+                <th>Appointment No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+            <tr class="p-3">
+                <td>{{app.appointment_number}}</td>
+                <td>{{app.name}}</td>
+                <td>{{app.age}}</td>
+                <td>{{app.email}}</td>
+                <td>{{app.phone}}</td>
+                <td>{{app.address}}</td>
+                <td>{{app.date}}</td>
+                <td>{{app.time}}</td>
+            </tr>
+        </table>
+    {% endif %}
+    </div>
+    
+{% endblock %}

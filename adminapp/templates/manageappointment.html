@@ -1,0 +1,69 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+<div class="card p-3 mx-auto mb-5 mt-5" >
+        <form action="" method="get">
+            {% csrf_token %}
+            <input type="text" name="search" id="search" placeholder="Enter Appointment Number">
+            <button class="btn btn-success" type="submit">Search</button>
+        </form>
+        <br><br>
+        <table class="table p-3">
+            <tr>
+                <th>Appointment No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+            {% if appp %}
+                <tr>
+                    <td>{{appp.appointment_number}}</td>
+                    <td>{{appp.name}}</td>
+                    <td>{{appp.age}}</td>
+                    <td>{{appp.email}}</td>
+                    <td>{{appp.phone}}</td>
+                    <td>{{appp.date}}</td>
+                    <td>{{appp.time}}</td>
+                    <td><a href="{% url 'deleteappointment' id=appp.id %}" class="btn btn-danger">Delete</a></td>
+                </tr>
+                {% else %}
+                <h3 class="mx-auto">No Such Data</h3>
+            {% endif %}
+            </table>
+
+    </div><br>
+    <div class="card p-3 mt-5 mb-5 mx-auto" >
+        
+        
+        <table class="table p-3" >
+            <tr>
+                <th>Appointment No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+            {% for a in app %}
+                <tr>
+                    <td>{{a.appointment_number}}</td>
+                    <td>{{a.name}}</td>
+                    <td>{{a.age}}</td>
+                    <td>{{a.email}}</td>
+                    <td>{{a.phone}}</td>
+                    <td>{{a.date}}</td>
+                    <td>{{a.time}}</td>
+                    <td><a href="{% url 'deleteappointment' id=a.id %}" class="btn btn-danger">Delete</a></td>
+                </tr>
+
+            {% endfor %}
+        </table>
+
+    </div><br><br>
+    
+{% endblock %}

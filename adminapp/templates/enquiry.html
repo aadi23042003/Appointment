@@ -1,0 +1,28 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+    <div class="card mt-5 mx-auto p-3">
+        <h3 class="mx-auto">Enquiries</h3><br>
+        <table class="table p-3">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                {% for e in enquiry %}
+                    <tr>
+                        <td>{{e.name}}</td>
+                        <td>{{e.email}}</td>
+                        <td>{{e.phone}}</td>
+                        <td>{{e.subject}}</td>
+                        <td>{{e.message}}</td>
+                        <td><a href="{% url 'deleteenquiry' id=e.id %}" class="btn btn-danger">Delete</a></td>
+                    </tr>
+                {% endfor %}
+            </tr>
+        </table>
+    </div>
+{% endblock %}

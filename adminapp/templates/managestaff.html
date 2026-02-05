@@ -1,0 +1,23 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+
+<table class="table p-5 mx-auto mt-3" style="width: 80vw;">
+    <tr class="p-3">
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+    {% for s in staff %}
+    <tr class="p-3">
+        <td>{{forloop.counter}}</td>
+        <td>{{s.name}}</td>
+        <td>{{s.email}}</td>
+        <td>{{s.phone}}</td>
+        <td><a href="{% url 'editstaff' id=s.id %}" class="btn btn-warning">Edit</a><a href="{% url 'deletestaff' id=s.id %}" class="btn btn-danger">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

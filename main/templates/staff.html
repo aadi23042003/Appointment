@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block main %}
+    <div class="row mt-5 mb-5">
+        <div class="col-sm-5 mx-auto shadow-lg mt-4 p-4 mb-4">
+            <div class="text-center"><h3 class="mx-auto">Staff Login </h3></div>
+            <form  method="post">
+                {% csrf_token %}
+                <label for="username" class="form-label">Enter Your Username</label>
+                <input type="text" class="form-control" id="username" name="username"><br>
+                <label for="password" class="form-label">Enter Password</label>
+                <input type="password" class="form-control" id="password" name="password">
+                <br>
+                <button class="btn btn-danger" type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

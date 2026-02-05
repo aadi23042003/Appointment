@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+        <div class="text-center"><img src="{% static 'img/paymentsuccess.png' %}" alt="" height="400px"></div>
+        <h2 class="ms-5 mx-auto">Payment is Successful. Thankyou for booking this appointment</h2><br>
+        <br>
+        <h5 style="color: red;" class="mx-auto mb-5">The appointment number is : {{final.appointment_number}} . Note this appointment number and show to the authorities</h5>
+        <script>
+    // Use the Performance Navigation Timing API to check how the page was accessed.
+    const navigationEntries = performance.getEntriesByType("navigation");
+
+    if (navigationEntries.length > 0 && navigationEntries[0].type === 'reload') {
+        // If the page was reloaded, redirect to another page.
+        // Replace '/your-other-page-url/' with the actual URL you want to redirect to.
+        window.alert('Refreshing Page will take you to home page.')
+        window.location.href = "{% url 'index' %}";
+
+    }
+</script>
+<a href="{% url 'index' %}" class="btn btn-danger mx-auto">Back to home</a><br><br><br>
+{% endblock %}

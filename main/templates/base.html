@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Appointment</title>
+    <link rel="icon" href="{% static 'img/images1.jpg' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/sttyle.css' %}">
+</head>
+  <body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <nav class="navbar navbar-expand-lg" style="background-color: rgb(12, 112, 134);">
+                    <h2><i class="fa-regular fa-calendar-check" style="color: #97fcc8;"></i></h2>
+  <div class="container-fluid">
+    <h1 style="color: white;">Online Appointment System</h1>
+    <button class="navbar-toggler" style="color: white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" style="color: white;" id="navbarNavAltMarkup">
+      <div class="navbar-nav nav1" style="color: white;">
+        <a class="btn {% if request.path == '/' %} bg-danger {% endif %}" style="color: beige;font-weight: 800;"  href="{% url 'index' %}">Home</a>
+        <a class="btn {% if request.path == '/about/' %} bg-danger {% endif %}" style="color: beige;font-weight: 800;" href="{% url 'about' %}">About</a>
+        <a class="btn {% if request.path == '/contact/' %} bg-danger {% endif %}"style="color: beige;font-weight: 800;" href="{% url 'contact' %}">Contact</a>
+        <a class="btn {% if request.path == '/book_appointment/' %} bg-danger {% endif %}" style="color: beige;font-weight: 800;" href="{% url 'book' %}">Book Appointment</a>
+        <a class="btn {% if request.path == '/staff/' %} bg-danger {% endif %}" style="color: beige;font-weight: 800;"href="{% url 'staff' %}">Staff</a>
+        <a class="btn {% if request.path == '/adminlog/' %} bg-danger {% endif %}" style="color: beige;font-weight: 800;"href="{% url 'adminlog' %}">Admin</a>
+      </div>
+    </div>
+  </div>
+</nav>
+            </div>
+        </div>
+        {% block main %}
+        
+        {% endblock %}
+        <div class="row" style="margin-bottom: 0;">
+            <div class="col-sm-12 " style="background-color: rgb(12, 112, 134);">
+               <div class="container">
+  <footer class="d-flex flex-wrap justify-content-center align-items-center py-3 my-4 border-top ">
+    <div class="col- d-fsm-12 flex align-items-center">
+      <span style="color: white;" class="mb-3 mb-md-0 ">© Copyright 2025 Online Appointment System, Inc</span>
+      <div class="text-center"><p style="color:wheat">Created by : <strong style="color: rgb(29, 6, 239);font-weight: 500;">Aditya Rao</strong></p></div>
+    </div>
+  </footer>
+</div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/plugins/sweetalert2.all.min.js' %}"></script>
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      }
+    });
+    Toast.fire({
+      icon: '{{message.tags}}',
+      title: '{{message}}'
+    });
+  </script>
+  {% endfor %}
+  {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

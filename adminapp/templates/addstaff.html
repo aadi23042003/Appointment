@@ -1,0 +1,25 @@
+{% extends 'adminbase.html' %}
+{% block admin %}
+    <div class="card mx-auto shadow-lg p-3 my-5">
+        <form action="" method="post">
+            {% csrf_token %}
+        <h3 class="text-center">Add Staff</h3><br>
+        <label for="name" class="form-label">Enter Name</label>
+        <input type="text" class="form-control" id="name" name="name" required><br>
+
+        <label for="username" class="form-label">Enter Email</label>
+        <input type="email" class="form-control" id="username" name="username" required>
+        <br>
+        <label for="phone" class="form-label">Enter Phone Number</label>
+        <input type="number" class="form-control" id="phone" name="phone" required><br>
+        <label for="password" class="form-label">Enter Password</label>
+        <input type="password" class="form-control" name="password" id="password" required>
+
+        <br>
+        <label for="cpassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" name="cpassword" id="cpassword" required><br>
+        <button class="btn btn-danger">Proceed</button>
+    
+        </form>
+    </div>
+      {% endblock %}

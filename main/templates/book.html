@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="card mx-auto mt-5 p-3 shadow-lg mb-5" style="width: 50vw;">
+  <h3 class="mx-auto">Book Appointment</h3>
+  <br/>
+  <form method="post">
+    {% csrf_token %}
+    <label for="date" class="form-label">Select Date</label>
+    <input
+      type="date"
+      name="date"
+      id="date"
+      class="form-control"
+      placeholder="select date ....."/>
+    <br /><button type="submit" class="btn btn-warning">
+      Check Avialability
+    </button>
+  </form><br><br><br>
+  {% if slots %}
+  <h4 class="mx-auto">Date : {{date}}</h4>
+  <table class="table">
+    <tr>
+      <th>Start time</th>
+      <th>End Time</th>
+      <th>Slots</th>
+      <th>Action</th>
+    </tr>
+    {% for s in slots %}
+        {% if s.count %}
+        <tr>
+        <td>{{s.starttime}}</td>
+        <td>{{s.endtime}}</td>
+        <td>{{s.count}}</td>
+        <td><a href="{% url 'userdetailsform' id=s.id %}" class="btn btn-danger">Proceed</a></td>
+        </tr>
+        {% endif %}
+    {% endfor %}
+  </table>
+  {% else %}
+  <h3 class="mx-auto">No Slots</h3>
+  {% endif %}
+</div>
+<br>
+{% endblock %}

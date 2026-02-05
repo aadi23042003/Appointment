@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+    <div class="container contact-section"><br><br>
+  <h3 class="text-center fw-bold mb-4">Contact Us</h3>
+  <div class="row">
+    
+    <!-- Contact Form -->
+    <div class="col-md-6">
+        
+      <div class="contact-card">
+        <h5 class="fw-bold mb-3">Get In Touch</h5>
+        <form method="POST" >
+            {% csrf_token %}
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-user"></i></span>
+            <input type="text" class="form-control" placeholder="name" name="name" required>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+            <input type="email" class="form-control" placeholder="email" name="email" required>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-phone"></i></span>
+            <input type="text" class="form-control" placeholder="phone" name="phone">
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-comment-dots"></i></span>
+            <input class="form-control" placeholder="Enter Subject" rows="4" name="subject" required></input>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-comment-dots"></i></span>
+            <textarea class="form-control" placeholder="your message" rows="4" name="message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger mt-2">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="col-md-6" style="color: rgb(95, 95, 95);">
+      <h5 class="fw-bold mb-3">Contact Information</h5>
+      <div class="info-box">
+        <p><i class="fa fa-map-marker-alt"></i> 11/870,Sector-11,Indira Nagar, Lucknow, Uttar Pradesh, India</p>
+        <p><i class="fa fa-phone"></i> +91 9794539513, +91 1234567890</p>
+        <p><i class="fa fa-envelope"></i> example@Gmail.Com</p>
+        <p><i class="fa fa-clock"></i> Monday – Friday: 9am To 6pm<br>Saturday: 10am To 4pm</p>
+      </div>
+    </div>
+  </div>
+</div>
+ <br>
+  <div class="row p-0">
+    <div class="col-sm-12 p-0">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.3942804677295!2d81.00101061016456!3d26.890979260928415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399958095fa1ed03%3A0xab4ca13cab69646f!2s11%2C%20Sector%2011%20Main%20Rd%2C%20Sector%2011%2C%20Indira%20Nagar%2C%20Lucknow%2C%20Uttar%20Pradesh%20226016!5e0!3m2!1sen!2sin!4v1757225034897!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  </div>
+ 
+{% endblock %}

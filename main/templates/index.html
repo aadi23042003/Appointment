@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block main %}
+{% load static %}
+<style>
+   .cover{
+    background: url('../static/img/Cover.jpg') center/cover no-repeat;
+    min-height: 100vh;
+    color: black;
+    opacity: 0.7;
+   }
+   .how-it-works {
+    padding: 6rem 5%;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.step {
+    max-width: 300px;
+}
+
+.step span {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 50%;
+    background-color: #007BFF;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.step h3 {
+    margin-bottom: 0.5rem;
+}
+
+/* 6. Footer */
+
+</style>
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="cover"><br><br><br><br><br><br><br>
+                    <div class="text-center">
+                        <h1 style="color: rgb(4, 0, 2);">Welcome To Appointment Booking System</h1>
+                        <br><br>
+                        <h4 style="color: rgb(3, 3, 3);">No need to stand in queues and wait for your turn. <br>
+                            just book your appointment.
+                        </h4>
+                    </div><br><br><br><br>
+                    <center><a class="btn btn-danger" href="{% url 'book' %}"><h1>Book Now</h1></a></center>
+                </div>
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <section class="how-it-works">
+            <h2 class="mx-auto">How It Works</h2>
+            <div class="steps-container">
+                <div class="step card p-3 shadow">
+                    <span class="mx-auto">1</span>
+                    <h3 >Choose Service & Date</h3>
+                    <p>Select the service you need and pick a convenient date.</p>
+                </div>
+                <div class="step card p-3 shadow">
+                    <span class="mx-auto">2</span>
+                    <h3>Pick a Time</h3>
+                    <p>Browse through the available time slots for your chosen date.</p>
+                </div>
+                <div class="step card p-3 shadow">
+                    <span class="mx-auto">3</span>
+                    <h3>Confirm Booking</h3>
+                    <p>Enter your details and get instant confirmation.</p>
+                </div>
+            </div>
+        </section>
+            </div>
+        </div>
+        
+{% endblock %}
